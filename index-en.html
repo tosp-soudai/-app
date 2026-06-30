@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appliance Upgrade ROI Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Appliance Upgrade ROI Calculator</h1>
+      <p class="subtitle">Compare your current appliance with a new model to find out how many years it takes to break even on energy savings.</p>
+    </header>
+
+    <form id="calc-form">
+      <section class="card">
+        <h2>① Electricity Rate</h2>
+        <div class="field">
+          <label for="unitPrice">Electricity rate ($/kWh)</label>
+          <input type="number" id="unitPrice" step="0.01" value="0.16" required>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>② Current Appliance</h2>
+        <div class="field">
+          <label for="currentName">Name / Model (optional)</label>
+          <input type="text" id="currentName" placeholder="e.g. 2012 Refrigerator">
+        </div>
+        <div class="field">
+          <label for="currentKwh">Annual energy use (kWh/year)</label>
+          <input type="number" id="currentKwh" step="1" required placeholder="Check the EnergyGuide label">
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>③ New Appliance</h2>
+        <div class="field">
+          <label for="newName">Name / Model (optional)</label>
+          <input type="text" id="newName" placeholder="e.g. 2026 Refrigerator">
+        </div>
+        <div class="field">
+          <label for="newKwh">Annual energy use (kWh/year)</label>
+          <input type="number" id="newKwh" step="1" required>
+        </div>
+        <div class="field">
+          <label for="price">Purchase price ($)</label>
+          <input type="number" id="price" step="10" required>
+        </div>
+      </section>
+
+      <button type="submit">Calculate</button>
+    </form>
+
+    <section id="result" class="result card hidden">
+      <h2>Result</h2>
+      <div class="result-grid">
+        <div class="result-item">
+          <span class="label">Annual energy savings</span>
+          <span class="value" id="kwhSaved">-</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Annual cost savings</span>
+          <span class="value" id="yenSaved">-</span>
+        </div>
+        <div class="result-item highlight">
+          <span class="label">Break-even point</span>
+          <span class="value" id="breakEven">-</span>
+        </div>
+      </div>
+      <p id="resultNote" class="note"></p>
+    </section>
+  </main>
+
+  <script src="app-en.js"></script>
+</body>
+</html>
